@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VisionBench AI | Evaluation Workspace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview">
+        <span class="brand-icon">V</span>
+        <span><b>VisionBench</b><small>VISUAL AI TESTING</small></span>
+      </a>
+      <p class="nav-heading">WORKSPACE</p>
+      <nav>
+        <a class="nav-link active" href="#overview" data-section="overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#evaluations" data-section="evaluations"><span>▤</span> Evaluations</a>
+        <a class="nav-link" href="#reports" data-section="reports"><span>▧</span> Reports</a>
+        <a class="nav-link" href="#about" data-section="about"><span>ⓘ</span> About project</a>
+      </nav>
+      <div class="side-bottom">
+        <span class="online-dot"></span>
+        <div><b>Local workspace</b><small>No external API required</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div>
+          <p class="crumb">WORKSPACE / DASHBOARD</p>
+          <h1>Overview</h1>
+        </div>
+        <div class="top-actions"><span id="currentDate"></span>
+          <div class="user-avatar">VB</div>
+        </div>
+      </header>
+
+      <section class="page-section" id="overview">
+        <div class="welcome-row">
+          <div>
+            <h2>Visual evaluation summary</h2>
+            <p>Review test performance and manage your evaluation runs.</p>
+          </div>
+          <button class="primary-button" id="runTestBtn"><span>＋</span> Run sample test</button>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card">
+            <div class="metric-label">Questions evaluated <span class="metric-symbol">Q</span></div><strong
+              id="totalMetric">110</strong><small>Across the current sample report</small>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">Accuracy <span class="metric-symbol">%</span></div><strong
+              id="accuracyMetric">80.91%</strong><small>Correct answers / evaluated questions</small>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">Correct answers <span class="metric-symbol green">✓</span></div><strong
+              id="correctMetric">89</strong><small>Answers matching expected results</small>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">Incorrect answers <span class="metric-symbol red">!</span></div><strong
+              id="incorrectMetric">21</strong><small>Answers that need review</small>
+          </article>
+        </div>
+
+        <div class="two-column">
+          <article class="panel">
+            <div class="panel-title">
+              <div>
+                <h3>Answer distribution</h3>
+                <p>Latest saved evaluation</p>
+              </div><span class="subtle-tag">Sample report</span>
+            </div>
+            <div class="chart-content">
+              <div class="donut" id="donut">
+                <div><b id="donutText">80.91%</b><small>Accuracy</small></div>
+              </div>
+              <div class="legend">
+                <p><i class="legend-green"></i> Correct <b id="correctLegend">89</b></p>
+                <p><i class="legend-grey"></i> Incorrect <b id="incorrectLegend">21</b></p>
+              </div>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-title">
+              <div>
+                <h3>Workspace status</h3>
+                <p>Current project setup</p>
+              </div>
+            </div>
+            <div class="status-line"><i class="status-ok"></i><span><b>Dashboard</b><small>Frontend
+                  loaded</small></span><em>Ready</em></div>
+            <div class="status-line"><i class="status-ok"></i><span><b>Local storage</b><small
+                  id="storageStatus">Browser storage available</small></span><em>Ready</em></div>
+            <div class="status-line"><i class="status-neutral"></i><span><b>External AI service</b><small>Not connected
+                  in this version</small></span><em>Optional</em></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page-section lower-section" id="evaluations">
+        <article class="panel">
+          <div class="panel-title">
+            <div>
+              <h3>Evaluation history</h3>
+              <p>Runs saved in this browser</p>
+            </div><button class="secondary-button" id="refreshBtn">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>RUN</th>
+                  <th>TYPE</th>
+                  <th>QUESTIONS</th>
+                  <th>ACCURACY</th>
+                  <th>DATE</th>
+                  <th>STATUS</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+          <p class="empty-state" id="emptyHistory" hidden>No additional runs yet. Select “Run sample test” to create a
+            local demo run.</p>
+        </article>
+      </section>
+
+      <section class="page-section lower-section" id="reports">
+        <article class="panel">
+          <div class="panel-title">
+            <div>
+              <h3>Reports</h3>
+              <p>Export your current dashboard data</p>
+            </div>
+          </div>
+          <div class="report-actions">
+            <div><b>Evaluation summary</b><small>Download the current report as a JSON file.</small></div>
+            <button class="secondary-button" id="downloadBtn">Download JSON ↓</button>
+          </div>
+          <div class="report-actions">
+            <div><b>Browser data</b><small>Clear saved demo runs from this browser only.</small></div>
+            <button class="danger-button" id="clearBtn">Clear saved runs</button>
+          </div>
+          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        </article>
+      </section>
+
+      <section class="page-section lower-section" id="about">
+        <article class="panel about-panel">
+          <h3>About VisionBench AI</h3>
+          <p>VisionBench AI is a visual evaluation project designed to measure how accurately systems answer questions
+            about images. This no-API edition keeps the dashboard and demo interactions in the browser. It does not
+            claim to run an external vision model.</p>
+          <div class="notice">Note: “Run sample test” creates a clearly labelled demonstration record. It is not a live
+            AI model evaluation.</div>
+        </article>
+      </section>
+      <footer>VisionBench AI <span>Local evaluation workspace</span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
