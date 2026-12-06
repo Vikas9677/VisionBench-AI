@@ -1,6 +1,6 @@
 # VisionBench AI — No API edition
 
-This is a static, GitHub Pages-friendly dashboard. It does not require Gemini, an API key, a server, or a database to open the dashboard.
+This is a static, GitHub Pages-friendly dashboard. It does not require, an API key, a server, or a database to open the dashboard.
 
 ## Open locally
 1. Extract this ZIP.
